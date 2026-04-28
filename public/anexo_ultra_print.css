@@ -1,0 +1,129 @@
+
+/* ═══════════════════════════════════════════════
+   ANEXO TERMOGRAFÍA — Modo Impresión
+   PdM Suite · Color #2d4a7a
+═══════════════════════════════════════════════ */
+@media print {
+    @page { size: legal portrait; margin: 15mm 14mm;        @top-right {            content: "Página " counter(page) " de " counter(pages);            font-family: 'Segoe UI', Arial, sans-serif;            font-size: 7.5pt;            color: #666;        } }
+    * { box-sizing: border-box !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+
+    header, aside, footer, .breadcrumb, .reporte-toolbar, .no-print,
+    #config-modal, .modal-overlay, .firma-selector-wrap { display: none !important; }
+
+    html, body { background: white !important; color: #111 !important; font-family: 'Segoe UI', Arial, sans-serif !important; font-size: 9pt !important; }
+    .page-wrapper { display: block !important; }
+    #left-sidebar { display: none !important; }
+    .content-container { margin: 0 !important; padding: 0 !important; border: none !important; box-shadow: none !important; max-width: 100% !important; background: white !important; }
+
+    /* ── Encabezado con logos ── */
+    #report-header::before {
+        content: none !important;
+        display: none !important;
+        width: 0 !important;
+        height: 0 !important;
+        position: absolute !important;
+        visibility: hidden !important;
+    }
+    #report-header::after {
+        content: none !important;
+        display: none !important;
+        width: 0 !important;
+        height: 0 !important;
+        position: absolute !important;
+        visibility: hidden !important;
+    }
+    #report-header {
+        display: grid !important;
+        grid-template-columns: 150px 1fr 150px !important;
+        grid-template-areas: "left center right" !important;
+        align-items: center !important;
+        border-bottom: 3.5px solid #2d4a7a !important;
+        padding-bottom: 10px !important; margin-bottom: 16px !important; gap: 10px !important;
+        position: relative !important;
+    }
+    #logo-left-container {
+        grid-area: left !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 140px !important;
+        height: 95px !important;
+    }
+    #report-header > div:not(#logo-left-container):not(#logo-right-container) {
+        grid-area: center !important;
+        text-align: center !important;
+    }
+    #logo-right-container {
+        grid-area: right !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 140px !important;
+        height: 95px !important;
+    }
+    #logo-left-container .static-logo,
+    #logo-right-container .static-logo {
+        max-width: 135px !important;
+        max-height: 90px !important;
+        object-fit: contain !important;
+        display: block !important;
+    }
+    .report-title { font-size: 14pt !important; font-weight: 900 !important; color: #2d4a7a !important; text-align: center !important; margin: 0 0 6px 0 !important; }
+    .codigo-reporte-badge { display: inline-flex !important; align-items: center !important; gap: 5px !important; font-size: 9pt !important; font-weight: 700 !important; background: #f0f4fa !important; border: 1.5px solid #2d4a7a !important; color: #2d4a7a !important; padding: 3px 12px !important; border-radius: 20px !important; }
+
+    /* ── Secciones ── */
+    section { break-inside: avoid !important; margin-bottom: 14px !important; }
+    section > h3 { font-size: 8.5pt !important; font-weight: 800 !important; text-transform: uppercase !important; color: white !important; background: #2d4a7a !important; padding: 4px 10px !important; margin: 0 0 10px 0 !important; border-radius: 3px !important; }
+    hr.section-separator { border: none !important; border-top: 1px solid #d0dded !important; margin: 10px 0 !important; }
+
+    /* ── Info table ── */
+    #info-table { width: 100% !important; border-collapse: collapse !important; font-size: 8.5pt !important; margin-bottom: 8px !important; border-top: 2px solid #2d4a7a !important; border-bottom: 1px solid #2d4a7a !important; }
+    #info-table tr { border-bottom: 1px solid #ebebeb !important; }
+    #info-table td { padding: 5px 10px !important; border: none !important; vertical-align: middle !important; background: white !important; }
+    #info-table td:nth-child(odd) { width: 18% !important; border-right: 1px solid #f0d0d0 !important; }
+    #info-table label { font-weight: 700 !important; color: #111 !important; white-space: nowrap !important; }
+    #info-table input { border: none !important; background: transparent !important; color: #111 !important; font-size: 8.5pt !important; font-family: inherit !important; padding: 0 !important; }
+
+    /* ── Tarjeta de punto ── */
+    .at-punto-card { border: 1.5px solid #d0dded !important; border-radius: 5px !important; margin-bottom: 16px !important; break-inside: avoid !important; overflow: hidden !important; }
+    .at-punto-header { background: #2d4a7a !important; padding: 7px 14px !important; }
+    .at-punto-name { color: white !important; font-size: 9pt !important; font-weight: 700 !important; }
+    .at-punto-body { padding: 12px 14px !important; gap: 12px !important; }
+
+    /* ── Tabla de datos ── */
+    .at-data-section h5, .at-images-section h5, .at-text-section h5 { font-size: 7.5pt !important; color: #2d4a7a !important; margin-bottom: 6px !important; }
+    .at-data-table { font-size: 8pt !important; }
+    .at-data-table td { padding: 4px 8px !important; border-bottom: 1px solid #d0dded !important; }
+    .at-data-table label { color: #2d4a7a !important; font-weight: 700 !important; font-size: 7.5pt !important; }
+    .at-data-table input { color: #111 !important; font-size: 8pt !important; background: transparent !important; border: none !important; }
+
+    /* ── Imágenes ── */
+    .at-imgs-grid { grid-template-columns: 1fr 1fr !important; gap: 8px !important; }
+    .at-img-card { border: 1px solid #d0dded !important; border-radius: 4px !important; }
+    .at-img-label-badge { background: rgba(184,20,20,.8) !important; }
+    .at-img-zone { background: white !important; aspect-ratio: unset !important; min-height: 100px !important; }
+    .at-img-zone img { max-width: 100% !important; max-height: 240px !important; width: auto !important; height: auto !important; object-fit: contain !important; background: white !important; display: block !important; }
+    .at-img-overlay { display: none !important; }
+    .at-img-footer { background: #fdf5f5 !important; border-top: 1px solid #d0dded !important; padding: 4px 8px !important; }
+    .at-img-caption { font-size: 7.5pt !important; color: #111 !important; }
+
+    /* ── Textos ── */
+    .at-text-section { grid-template-columns: 1fr 1fr !important; gap: 12px !important; }
+    .at-textarea { border: none !important; background: transparent !important; font-size: 8pt !important; color: #111 !important; min-height: unset !important; resize: none !important; padding: 0 !important; }
+
+    /* Badges severidad */
+    .sev-badge-table { width: 22px !important; height: 22px !important; border-radius: 5px !important; font-size: 7.5pt !important; }
+    .sev-badge-table.sev-b { background: #dcfce7 !important; color: #166534 !important; border-color: #166534 !important; }
+    .sev-badge-table.sev-a { background: #FFFF00 !important; color: #6b5a00 !important; border-color: #ccaa00 !important; }
+    .sev-badge-table.sev-c { background: #fee2e2 !important; color: #8a0f0f !important; border-color: #a52019 !important; }
+
+    /* ── Firma ── */
+    #firmas { break-inside: avoid !important; margin-top: 24px !important; }
+    .firmas-container { display: flex !important; justify-content: center !important; padding: 20px 40px 10px !important; }
+    .firma-box { text-align: center !important; min-width: 200px !important; }
+    .firma-img-slot { min-height: 56px !important; display: flex !important; align-items: flex-end !important; justify-content: center !important; }
+    .firma-img-preview { max-height: 56px !important; }
+    .nombre-analista { font-size: 8.5pt !important; font-weight: 800 !important; color: #2d4a7a !important; text-transform: uppercase !important; }
+    .linea-firma { display: none !important; }
+    .cargo-analista { border: none !important; background: transparent !important; text-align: center !important; font-size: 8pt !important; color: #555 !important; }
+}

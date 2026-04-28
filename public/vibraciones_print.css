@@ -1,0 +1,269 @@
+
+    /* ════════════════════════════════════════════════
+       ENCABEZADO: Logo izquierda · título centro · Logo derecha
+    ════════════════════════════════════════════════ */
+    #report-header::before {
+        content: none !important;
+        display: none !important;
+        width: 0 !important;
+        height: 0 !important;
+        position: absolute !important;
+        visibility: hidden !important;
+    }
+    #report-header::after {
+        content: none !important;
+        display: none !important;
+        width: 0 !important;
+        height: 0 !important;
+        position: absolute !important;
+        visibility: hidden !important;
+    }
+    #report-header {
+        display: grid !important;
+        grid-template-columns: 150px 1fr 150px !important;
+        grid-template-areas: "left center right" !important;
+        align-items: center !important;
+        border-bottom: 3.5px solid #2d4a7a !important;
+        padding-bottom: 10px !important;
+        margin-bottom: 16px !important;
+        gap: 10px !important;
+        position: relative !important;
+    }
+    #logo-left-container {
+        grid-area: left !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 140px !important;
+        height: 95px !important;
+    }
+    #report-header > div:not(#logo-left-container):not(#logo-right-container) {
+        grid-area: center !important;
+        text-align: center !important;
+    }
+    #logo-right-container {
+        grid-area: right !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 140px !important;
+        height: 95px !important;
+    }
+    #logo-left-container .static-logo,
+    #logo-right-container .static-logo {
+        max-width: 135px !important;
+        max-height: 90px !important;
+        object-fit: contain !important;
+        display: block !important;
+    }
+    #report-header > div { text-align: center !important; padding: 0 8px !important; }
+    .report-title {
+        font-size: 14pt !important; font-weight: 900 !important;
+        color: #2d4a7a !important; text-align: center !important;
+        margin: 0 0 6px 0 !important; display: block !important;
+    }
+    .codigo-reporte-badge {
+        display: inline-flex !important; align-items: center !important; gap: 5px !important;
+        font-size: 9pt !important; font-weight: 700 !important;
+        background: #f0f4fa !important;
+        border: 1.5px solid #2d4a7a !important;
+        color: #2d4a7a !important;
+        padding: 3px 12px !important; border-radius: 20px !important;
+    }
+
+    /* ── Secciones: encabezado de sección ── */
+    section { break-inside: avoid !important; margin-bottom: 12px !important; page-break-inside: avoid !important; }
+    section > h3 {
+        font-size: 8.5pt !important; font-weight: 800 !important;
+        text-transform: uppercase !important; letter-spacing: 0.8px !important;
+        color: white !important;
+        background: #2d4a7a !important;
+        padding: 4px 10px !important; margin: 0 0 8px 0 !important; border-radius: 3px !important;
+    }
+    hr.section-separator { border: none !important; border-top: 1px solid #d0dded !important; margin: 8px 0 !important; }
+
+    /* ── Tabla info general ── */
+    #info-table {
+        width: 100% !important; border-collapse: collapse !important;
+        font-size: 8.5pt !important; margin-bottom: 10px !important;
+        border: none !important; border-top: 2px solid #2d4a7a !important;
+    }
+    #info-table tr { border-bottom: 1px solid #ebebeb !important; }
+    #info-table tr:last-child { border-bottom: 1px solid #2d4a7a !important; }
+    #info-table td {
+        padding: 6px 12px !important;
+        border: none !important;
+        vertical-align: middle !important;
+        background: white !important;
+    }
+    #info-table td:nth-child(odd) { width: 18% !important; }
+    #info-table td:nth-child(even) { width: 30% !important; }
+    #info-table label { font-weight: 700 !important; color: #111 !important; white-space: nowrap !important; font-size: 8.5pt !important; }
+    #info-table input { border: none !important; background: transparent !important; width: 100% !important; color: #111 !important; padding: 0 !important; font-size: 8.5pt !important; font-family: inherit !important; font-weight: 400 !important; }
+
+    /* ── Info strip del equipo ── */
+    .equipo-info-strip { background: #f0f4fa !important; border: 1px solid #c5d4e8 !important; padding: 6px 10px !important; border-radius: 4px !important; margin-bottom: 8px !important; gap: 6px !important; }
+    .eif-label { font-size: 7pt !important; color: #5a7aab !important; }
+    .eif-value { font-size: 8pt !important; font-weight: 700 !important; color: #111 !important; }
+
+    /* ── Fotos BD ── */
+    .bd-fotos-grid { display: grid !important; grid-template-columns: 1fr 1fr !important; gap: 6px !important; margin: 6px 0 !important; break-inside: avoid !important; }
+    .bd-fotos-grid[data-count="1"] { grid-template-columns: 1fr !important; }
+    .bd-foto-card { border: 1px solid #ccc !important; border-radius: 3px !important; break-inside: avoid !important; overflow: hidden !important; }
+    .bd-foto-zona { width: 100% !important; min-height: 80px !important; overflow: hidden !important; display: flex !important; align-items: center !important; justify-content: center !important; background: #f8f8f8 !important; }
+    .bd-foto-zona img { max-width: 100% !important; max-height: 220px !important; width: auto !important; height: auto !important; object-fit: contain !important; display: block !important; }
+    .bd-foto-footer { padding: 3px 8px !important; background: #f8f8f8 !important; border-top: 1px solid #ddd !important; display: flex !important; align-items: center !important; }
+    .bd-foto-label { font-size: 7pt !important; font-weight: 600 !important; color: #333 !important; }
+    .bd-foto-badge { display: none !important; }
+
+    /* ════════════════════════════════════════════════
+       ESPECTROS — mismo estilo que el resto del documento
+    ════════════════════════════════════════════════ */
+    .espectro-grid { gap: 8px !important; margin: 6px 0 !important; }
+    .espectro-card {
+        border: 1px solid #d0dded !important;
+        border-radius: 4px !important;
+        break-inside: avoid !important;
+        overflow: hidden !important;
+        background: white !important;
+    }
+    .espectro-img-zone,
+    .espectro-img-zone img,
+    .espectro-card .espectro-img-zone,
+    .espectro-card .espectro-img-zone img {
+        background: white !important;
+        background-color: white !important;
+    }
+    .espectro-img-zone {
+        aspect-ratio: 4/3 !important;
+        overflow: hidden !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+    }
+    .espectro-img-zone img {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: contain !important;
+    }
+    .espectro-footer {
+        padding: 4px 8px !important;
+        background: #f0f4fa !important;
+        border-top: 1.5px solid #2d4a7a !important;
+        display: flex !important; align-items: center !important;
+    }
+    .espectro-caption {
+        font-size: 7.5pt !important; font-weight: 600 !important;
+        color: #1a3055 !important;
+        background: transparent !important; border: none !important; flex: 1 !important;
+    }
+    .espectro-img-overlay { display: none !important; }
+
+    /* ── Normativa y puntos ── */
+        .page-content { padding: 0 !important; }
+    .page-content p { font-size: 8.5pt !important; margin: 0 0 5px 0 !important; line-height: 1.6 !important; color: #111 !important; }
+    .page-content ul { padding-left: 16px !important; margin: 5px 0 !important; }
+    .page-content li { font-size: 8pt !important; margin-bottom: 4px !important; line-height: 1.55 !important; color: #111 !important; }
+    .page-content li strong { color: #2d4a7a !important; font-weight: 800 !important; }
+    .page-content code {
+        background: #f0f4fa !important;
+        color: #2d4a7a !important;
+        padding: 1px 5px !important; border-radius: 3px !important; font-size: 7.5pt !important; font-weight: 700 !important;
+    }
+
+    /* ── Tabla Resultado del Análisis ── */
+    #resultado-table { width: 100% !important; border-collapse: collapse !important; font-size: 8pt !important; margin-bottom: 8px !important; }
+    #resultado-table thead th {
+        background: #2d4a7a !important; color: white !important;
+        padding: 5px 8px !important; font-size: 7.5pt !important;
+        text-align: left !important; font-weight: 700 !important;
+        letter-spacing: 0.3px !important; text-transform: uppercase !important;
+    }
+    .component-name-input { border: none !important; background: transparent !important; font-weight: 700 !important; font-size: 8pt !important; color: #111 !important; padding: 0 !important; width: 100% !important; }
+    .status-cell, .actions-cell { font-size: 7.5pt !important; color: #374151 !important; line-height: 1.4 !important; }
+    #resultado-table td { padding: 4px 6px !important; border: 1px solid #d0dded !important; vertical-align: middle !important; }
+    #resultado-table thead th:nth-child(4),
+    #resultado-table td.severity-cell { width: 28px !important; max-width: 28px !important; padding: 4px 2px !important; text-align: right !important; }
+    .severity-cell { text-align: right !important; }
+    .sev-badge-table { width: 22px !important; height: 22px !important; font-size: 7.5pt !important; border-radius: 5px !important; display: inline-block !important; line-height: 22px !important; text-align: center !important; font-weight: 800 !important; border: 2px solid transparent !important; }
+    .sev-badge-table.sev-b { background: #dcfce7 !important; color: #166534 !important; border-color: #166534 !important; }
+    .sev-badge-table.sev-a { background: #FFFF00 !important; color: #6b5a00 !important; border-color: #ccaa00 !important; }
+    .sev-badge-table.sev-c { background: #fee2e2 !important; color: #8a0f0f !important; border-color: #a52019 !important; }
+
+    /* ── Tarjetas de componentes ── */
+    .component-details-section { border: 1.5px solid #c5d4e8 !important; border-radius: 5px !important; margin-bottom: 10px !important; break-inside: avoid !important; page-break-inside: avoid !important; overflow: hidden !important; }
+    .comp-card-header {
+        background: #2d4a7a !important;
+        padding: 7px 14px !important; display: flex !important;
+        align-items: center !important; gap: 8px !important;
+    }
+    .comp-card-title { color: white !important; font-size: 9pt !important; font-weight: 700 !important; flex: 1 !important; }
+    .comp-card-title i { color: #8fa8c8 !important; }
+    .comp-card-badge { font-size: 7.5pt !important; padding: 2px 9px !important; border-radius: 5px !important; font-weight: 800 !important; border: 1.5px solid transparent !important; flex-shrink: 0 !important; margin-left: auto !important; }
+    .sev-desc-print { font-size: 8pt !important; font-weight: 600 !important; color: #e2e8f0 !important; flex-shrink: 0 !important; }
+    .comp-badge-b { background: #dcfce7 !important; color: #166534 !important; border-color: #166534 !important; }
+    .comp-badge-a { background: #FFFF00 !important; color: #6b5a00 !important; border-color: #ccaa00 !important; }
+    .comp-badge-c { background: #fee2e2 !important; color: #8a0f0f !important; border-color: #a52019 !important; }
+    .comp-badge-empty { background: #f1f5f9 !important; color: #64748b !important; border-color: #94a3b8 !important; }
+    .comp-card-body { padding: 10px 14px !important; gap: 10px !important; }
+    .comp-field-label {
+        font-size: 7pt !important; font-weight: 700 !important;
+        text-transform: uppercase !important; letter-spacing: 0.4px !important;
+        color: #2d4a7a !important; margin-bottom: 3px !important;
+    }
+    .comp-field textarea { border: none !important; background: transparent !important; font-size: 8pt !important; padding: 0 !important; resize: none !important; color: #111 !important; min-height: unset !important; height: auto !important; overflow: visible !important; font-family: inherit !important; line-height: 1.5 !important; }
+
+    /* ════════════════════════════════════════════════
+       FIRMAS — DISEÑO PROFESIONAL
+    ════════════════════════════════════════════════ */
+    #firmas { break-inside: avoid !important; page-break-inside: avoid !important; margin-top: 24px !important; }
+    #firmas > h3 { background: #2d4a7a !important; }
+    .firmas-container {
+        display: flex !important; justify-content: center !important;
+        gap: 80px !important; padding: 20px 40px 10px !important;
+    }
+    .firma-box {
+        display: flex !important; flex-direction: column !important;
+        align-items: center !important;
+        min-width: 220px !important; max-width: 290px !important;
+        text-align: center !important;
+    }
+    /* Nombre y cargo ARRIBA */
+    .nombre-analista {
+        order: 1 !important;
+        font-size: 9pt !important; font-weight: 800 !important;
+        color: #111 !important; margin: 0 0 2px 0 !important;
+        text-transform: uppercase !important; letter-spacing: 0.5px !important;
+    }
+    .cargo-analista {
+        order: 2 !important;
+        border: none !important; background: transparent !important;
+        text-align: center !important; font-size: 8pt !important;
+        color: #555 !important; width: 100% !important;
+        font-family: inherit !important; padding: 0 0 6px 0 !important;
+        display: block !important;
+    }
+    /* Espacio en blanco para firma digital manuscrita */
+    .firma-box::after {
+        content: '' !important;
+        order: 3 !important;
+        display: block !important;
+        width: 100% !important;
+        height: 40px !important;
+    }
+    /* Imagen PNG DOBLE TAMAÑO */
+    .firma-img-slot {
+        order: 4 !important;
+        width: 240px !important; height: 130px !important;
+        display: flex !important; align-items: center !important;
+        justify-content: center !important; margin: 0 !important;
+    }
+    .firma-img-preview {
+        max-height: 128px !important; max-width: 236px !important;
+        object-fit: contain !important; display: block !important;
+    }
+    /* Sin línea */
+    .linea-firma {
+        display: none !important;
+    }
+}

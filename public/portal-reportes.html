@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <title>Portal de Reportes — Suite PdM</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous"/>
+    <style>
+        /* ── Layout portal ── */
+        .portal-wrap {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: var(--bg-page);
+        }
+        .portal-body {
+            display: flex;
+            flex: 1;
+            gap: 0;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+            padding: 24px 20px;
+            gap: 20px;
+        }
+
+        /* ── Panel izquierdo: buscador ── */
+        .portal-search-panel {
+            width: 340px;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .portal-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 18px;
+            box-shadow: 0 1px 4px rgba(0,0,0,.05);
+        }
+        .portal-card-title {
+            font-size: .78em;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Buscador principal */
+        .portal-search-box {
+            position: relative;
+        }
+        .portal-search-box input {
+            width: 100%;
+            padding: 10px 40px 10px 14px;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            font-size: .9em;
+            font-family: inherit;
+            background: var(--bg-surface);
+            color: var(--text-primary);
+            transition: border-color .15s;
+            box-sizing: border-box;
+        }
+        .portal-search-box input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        .portal-search-icon {
+            position: absolute;
+            right: 12px; top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: .85em;
+            pointer-events: none;
+        }
+
+        /* Filtros */
+        .portal-filter-row {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .portal-filter-row label {
+            font-size: .77em;
+            font-weight: 600;
+            color: var(--text-secondary);
+            display: block;
+            margin-bottom: 3px;
+        }
+        .portal-filter-row select,
+        .portal-filter-row input[type="date"] {
+            width: 100%;
+            padding: 7px 10px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: .84em;
+            font-family: inherit;
+            background: var(--bg-surface);
+            color: var(--text-primary);
+            box-sizing: border-box;
+        }
+        .portal-date-range {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+        }
+        .portal-btn-search {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 10px;
+            background: var(--primary);
+            color: #fff;
+            font-family: inherit;
+            font-size: .88em;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            transition: background .15s;
+        }
+        .portal-btn-search:hover { background: var(--primary-hover); }
+        .portal-btn-clear {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: none;
+            color: var(--text-secondary);
+            font-family: inherit;
+            font-size: .82em;
+            cursor: pointer;
+            transition: all .15s;
+        }
+        .portal-btn-clear:hover { background: var(--bg-muted); }
+
+        /* Tipos de reporte para filtrar */
+        .tecnica-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+        .tecnica-chip {
+            padding: 4px 10px;
+            border: 1.5px solid var(--border);
+            border-radius: 20px;
+            font-size: .75em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all .12s;
+            background: var(--bg-muted);
+            color: var(--text-secondary);
+            user-select: none;
+        }
+        .tecnica-chip:hover { border-color: var(--primary); color: var(--primary); }
+        .tecnica-chip.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+        /* Panel derecho: resultados + visor */
+        .portal-main {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        /* Resultados */
+        .portal-results-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        .portal-results-count {
+            font-size: .82em;
+            color: var(--text-muted);
+        }
+        .portal-results-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .portal-reporte-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            background: var(--bg-surface);
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all .15s;
+        }
+        .portal-reporte-row:hover {
+            border-color: var(--primary);
+            box-shadow: 0 2px 10px rgba(3,105,161,.1);
+        }
+        .portal-reporte-row.active {
+            border-color: var(--primary);
+            background: var(--primary-light);
+        }
+        .portal-reporte-tecnica {
+            flex-shrink: 0;
+            width: 36px; height: 36px;
+            border-radius: 9px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1em;
+        }
+        .portal-reporte-info { flex: 1; min-width: 0; }
+        .portal-reporte-codigo {
+            font-size: .78em;
+            font-weight: 700;
+            font-family: monospace;
+            color: var(--primary);
+        }
+        .portal-reporte-titulo {
+            font-size: .88em;
+            font-weight: 600;
+            color: var(--text-primary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .portal-reporte-meta {
+            font-size: .73em;
+            color: var(--text-muted);
+            margin-top: 2px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .portal-reporte-date {
+            font-size: .75em;
+            color: var(--text-muted);
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        /* Empty state */
+        .portal-empty {
+            text-align: center;
+            padding: 48px 20px;
+            color: var(--text-muted);
+        }
+        .portal-empty-icon { font-size: 3em; opacity: .3; margin-bottom: 12px; }
+        .portal-empty-title { font-size: 1em; font-weight: 700; color: var(--text-secondary); }
+        .portal-empty-desc { font-size: .84em; margin-top: 6px; }
+
+        /* Paginación */
+        .portal-pagination {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 12px 0;
+        }
+        .portal-pag-btn {
+            padding: 6px 12px;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            background: var(--bg-surface);
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: .82em;
+            transition: all .12s;
+        }
+        .portal-pag-btn:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+        .portal-pag-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+        .portal-pag-btn:disabled { opacity: .4; cursor: not-allowed; }
+
+        /* ── Visor de reporte ── */
+        .portal-viewer {
+            background: var(--bg-surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            overflow: hidden;
+        }
+        .portal-viewer-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 20px;
+            border-bottom: 1px solid var(--border);
+            background: var(--bg-muted);
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .portal-viewer-title {
+            font-size: .92em;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .portal-viewer-actions { display: flex; gap: 8px; }
+        .portal-btn-action {
+            padding: 7px 14px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--bg-surface);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: .82em;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all .15s;
+        }
+        .portal-btn-action:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-light); }
+        .portal-btn-pdf {
+            background: var(--primary); color: #fff; border-color: var(--primary);
+        }
+        .portal-btn-pdf:hover { background: var(--primary-hover); }
+
+        .portal-viewer-body {
+            padding: 24px;
+            max-height: 680px;
+            overflow-y: auto;
+        }
+
+        /* Tabla de datos del reporte */
+        .pv-section-title {
+            font-size: .78em;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: .5px;
+            color: #fff;
+            background: var(--primary);
+            padding: 5px 12px;
+            border-radius: 5px;
+            margin: 16px 0 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .pv-info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+        .pv-info-cell {
+            background: var(--bg-muted);
+            border-radius: 8px;
+            padding: 8px 12px;
+            font-size: .83em;
+        }
+        .pv-info-label {
+            font-size: .72em;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .3px;
+            color: var(--text-muted);
+            margin-bottom: 2px;
+        }
+        .pv-info-value { font-weight: 600; color: var(--text-primary); }
+
+        .pv-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: .83em;
+            margin-bottom: 14px;
+        }
+        .pv-table th {
+            background: var(--primary);
+            color: #fff;
+            padding: 7px 10px;
+            text-align: left;
+            font-size: .78em;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .3px;
+        }
+        .pv-table td {
+            padding: 7px 10px;
+            border-bottom: 1px solid var(--border);
+            vertical-align: top;
+        }
+        .pv-table tr:hover td { background: var(--bg-muted); }
+
+        .pv-sev-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px; height: 24px;
+            border-radius: 6px;
+            font-size: .78em;
+            font-weight: 800;
+        }
+        .pv-sev-B { background: #dcfce7; color: #166534; border: 2px solid #166534; }
+        .pv-sev-A { background: #fef9c3; color: #854d0e; border: 2px solid #ca8a04; }
+        .pv-sev-C { background: #fee2e2; color: #991b1b; border: 2px solid #dc2626; }
+
+        .pv-images-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        .pv-img-card {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .pv-img-card img {
+            width: 100%;
+            max-height: 150px;
+            object-fit: contain;
+            display: block;
+            background: var(--bg-muted);
+        }
+        .pv-img-caption {
+            padding: 4px 8px;
+            font-size: .72em;
+            color: var(--text-secondary);
+            font-style: italic;
+            background: var(--bg-muted);
+            border-top: 1px solid var(--border);
+        }
+
+        /* Tecnica badges */
+        .t-vib  { background: #dbeafe; color: #1e40af; }
+        .t-ter  { background: #fce7f3; color: #9d174d; }
+        .t-ult  { background: #ede9fe; color: #5b21b6; }
+        .t-gen  { background: #f0fdf4; color: #14532d; }
+        .t-con  { background: #fef3c7; color: #78350f; }
+        .t-ate  { background: #fce7f3; color: #9d174d; }
+        .t-aul  { background: #ede9fe; color: #5b21b6; }
+
+        /* Spinner */
+        .portal-spinner {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            color: var(--text-muted);
+            gap: 10px;
+            font-size: .9em;
+        }
+
+        /* Readonly notice */
+        .readonly-banner {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #fef9c3;
+            border: 1px solid #fde68a;
+            border-radius: 8px;
+            padding: 8px 14px;
+            font-size: .8em;
+            color: #78350f;
+            margin-bottom: 16px;
+        }
+
+        @media (max-width: 900px) {
+            .portal-body { flex-direction: column; padding: 12px; }
+            .portal-search-panel { width: 100%; }
+        }
+        @media print {
+            .portal-search-panel, .portal-results-panel,
+            .portal-viewer-header, header, footer { display: none !important; }
+            .portal-viewer-body { max-height: none !important; overflow: visible !important; }
+        }
+    </style>
+</head>
+<body data-theme="default">
+<div class="portal-wrap">
+
+    <header>
+        <div class="header-inner">
+            <a href="index.html" class="header-brand">
+                <div class="header-brand-icon">⚙</div>
+                Suite PdM
+            </a>
+            <span class="header-page-name">Portal de Reportes</span>
+            <div class="header-spacer"></div>
+            <div class="header-user-chip no-print" id="header-user-chip" style="display:none;"></div>
+        </div>
+    </header>
+
+    <div class="portal-body">
+
+        <!-- ── Panel de búsqueda ── -->
+        <aside class="portal-search-panel">
+
+            <!-- Búsqueda principal -->
+            <div class="portal-card">
+                <div class="portal-card-title">
+                    <i class="fa-solid fa-magnifying-glass"></i> Buscar Reportes
+                </div>
+                <div class="portal-search-box" style="margin-bottom:10px;">
+                    <input type="text" id="q-search"
+                        placeholder="Código, equipo o planta..."
+                        autocomplete="off">
+                    <i class="fa-solid fa-magnifying-glass portal-search-icon"></i>
+                </div>
+                <button class="portal-btn-search" id="btn-buscar">
+                    <i class="fa-solid fa-search"></i> Buscar
+                </button>
+                <button class="portal-btn-clear" id="btn-limpiar" style="margin-top:6px;">
+                    <i class="fa-solid fa-xmark"></i> Limpiar filtros
+                </button>
+            </div>
+
+            <!-- Filtro por tipo -->
+            <div class="portal-card">
+                <div class="portal-card-title">
+                    <i class="fa-solid fa-filter"></i> Tipo de Reporte
+                </div>
+                <div class="tecnica-chips" id="tecnica-chips">
+                    <span class="tecnica-chip active" data-val="">Todos</span>
+                    <span class="tecnica-chip" data-val="vibraciones"><i class="fa-solid fa-wave-square"></i> Vibraciones</span>
+                    <span class="tecnica-chip" data-val="termografia"><i class="fa-solid fa-fire"></i> Termografía</span>
+                    <span class="tecnica-chip" data-val="ultrasonido"><i class="fa-solid fa-satellite-dish"></i> Ultrasonido</span>
+                    <span class="tecnica-chip" data-val="generales"><i class="fa-solid fa-file-contract"></i> Generales</span>
+                    <span class="tecnica-chip" data-val="anexo_termo"><i class="fa-solid fa-images"></i> Anexo Termo</span>
+                    <span class="tecnica-chip" data-val="anexo_ultra"><i class="fa-solid fa-ear-listen"></i> Anexo Ultra</span>
+                </div>
+            </div>
+
+            <!-- Filtro por planta -->
+            <div class="portal-card">
+                <div class="portal-card-title">
+                    <i class="fa-solid fa-industry"></i> Planta / Área
+                </div>
+                <select id="q-planta" style="width:100%;padding:7px 10px;border:1px solid var(--border);border-radius:8px;font-size:.84em;font-family:inherit;background:var(--bg-surface);color:var(--text-primary);box-sizing:border-box;">
+                    <option value="">— Todas las plantas —</option>
+                </select>
+            </div>
+
+            <!-- Filtro por fecha -->
+            <div class="portal-card">
+                <div class="portal-card-title">
+                    <i class="fa-solid fa-calendar"></i> Rango de Fechas
+                </div>
+                <div class="portal-date-range">
+                    <div>
+                        <label style="font-size:.75em;font-weight:600;color:var(--text-secondary);display:block;margin-bottom:3px;">Desde</label>
+                        <input type="date" id="q-desde">
+                    </div>
+                    <div>
+                        <label style="font-size:.75em;font-weight:600;color:var(--text-secondary);display:block;margin-bottom:3px;">Hasta</label>
+                        <input type="date" id="q-hasta">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Info del usuario -->
+            <div class="portal-card" style="margin-top:auto;">
+                <div id="sidebar-user-widget"></div>
+                <a href="login.html" id="btn-salir" style="display:flex;align-items:center;gap:7px;color:var(--danger);text-decoration:none;font-size:.82em;font-weight:600;margin-top:10px;padding:7px 10px;border-radius:8px;border:1px solid var(--border);justify-content:center;transition:all .15s;"
+                   onmouseover="this.style.background='#fee2e2'" onmouseout="this.style.background=''">
+                    <i class="fa-solid fa-right-from-bracket"></i> Cerrar Sesión
+                </a>
+            </div>
+
+        </aside>
+
+        <!-- ── Panel principal ── -->
+        <main class="portal-main">
+
+            <!-- Resultados -->
+            <div class="portal-card" id="portal-results-panel">
+                <div class="portal-results-header">
+                    <div class="portal-card-title" style="margin-bottom:0;">
+                        <i class="fa-solid fa-list"></i> Resultados
+                    </div>
+                    <span class="portal-results-count" id="results-count">—</span>
+                </div>
+                <div id="portal-results-list">
+                    <div class="portal-empty">
+                        <div class="portal-empty-icon"><i class="fa-solid fa-file-magnifying-glass"></i></div>
+                        <div class="portal-empty-title">Usa el buscador para encontrar reportes</div>
+                        <div class="portal-empty-desc">Escribe un código, nombre de equipo o planta y presiona Buscar.</div>
+                    </div>
+                </div>
+                <div id="portal-pagination" class="portal-pagination" style="display:none;"></div>
+            </div>
+
+            <!-- Visor de reporte -->
+            <div class="portal-card portal-viewer" id="portal-viewer" style="display:none;">
+                <div class="portal-viewer-header">
+                    <div class="portal-viewer-title">
+                        <i class="fa-solid fa-file-lines" style="color:var(--primary);"></i>
+                        <span id="viewer-titulo">—</span>
+                    </div>
+                    <div class="portal-viewer-actions">
+                        <button class="portal-btn-action" id="btn-cerrar-viewer">
+                            <i class="fa-solid fa-xmark"></i> Cerrar
+                        </button>
+                        <button class="portal-btn-action portal-btn-pdf" id="btn-imprimir">
+                            <i class="fa-solid fa-print"></i> Imprimir / PDF
+                        </button>
+                    </div>
+                </div>
+                <div class="portal-viewer-body" id="portal-viewer-body">
+                    <div class="portal-spinner"><i class="fa-solid fa-spinner fa-spin"></i> Cargando reporte...</div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <footer><p>&copy; 2026 REE Consultants PdM Suite — Portal de Consulta</p></footer>
+    <div id="toast-container"></div>
+</div>
+
+<script src="js/script.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+    // ── Verificar autenticación ────────────────────────────────
+    const user = window.PdM?.getUserData();
+    if (!user) { window.location.href = 'login.html'; return; }
+
+    // El consultor solo puede acceder a esta página
+    // Técnicos/admin también pueden acceder desde aquí
+    const ALLOWED = ['consultor','visor','tecnico','admin','sysadmin'];
+    if (!ALLOWED.includes(user.rol)) {
+        window.location.href = 'index.html'; return;
+    }
+
+    const toast     = (m, t='info') => window.PdM?.showToast(m, t);
+    const apiFetch  = (...a) => window.PdM.apiFetch(...a);
+
+    // ── Estado ─────────────────────────────────────────────────
+    let currentPage    = 0;
+    const PAGE_SIZE    = 20;
+    let currentTecnica = '';
+    let totalResults   = 0;
+    let activeReporteId = null;
+
+    // ── Chip de usuario en topbar ──────────────────────────────
+    const chip = document.getElementById('header-user-chip');
+    if (chip && user) {
+        const ini  = (user.nombre || user.usuario || 'U').charAt(0).toUpperCase();
+        const name = (user.nombre || user.usuario || '').split(' ')[0];
+        const rolMap = {consultor:'Consultor', visor:'Visor', tecnico:'Técnico', admin:'Admin', sysadmin:'Admin'};
+        const rolCls = {consultor:'role-visor', visor:'role-visor', tecnico:'role-tecnico', admin:'role-admin', sysadmin:'role-sysadmin'};
+        chip.innerHTML = `<div class="header-avatar">${ini}</div>
+            <span class="header-user-name">${name}</span>
+            <span class="header-role-badge ${rolCls[user.rol]||'role-visor'}">${rolMap[user.rol]||user.rol}</span>`;
+        chip.style.display = 'flex';
+    }
+
+    // ── Salir ──────────────────────────────────────────────────
+    document.getElementById('btn-salir')?.addEventListener('click', e => {
+        e.preventDefault();
+        window.PdM?.clearToken();
+        localStorage.removeItem('pdm_session_token');
+        localStorage.removeItem('pdm_session_user');
+        window.location.href = 'login.html';
+    });
+
+    // ── Cargar plantas disponibles ─────────────────────────────
+    async function cargarPlantas() {
+        try {
+            const res = await apiFetch('/api/portal/plantas');
+            if (!res?.ok) return;
+            const plantas = await res.json();
+            const sel = document.getElementById('q-planta');
+            plantas.forEach(p => {
+                const opt = document.createElement('option');
+                opt.value = p; opt.textContent = p;
+                sel.appendChild(opt);
+            });
+        } catch {}
+    }
+    cargarPlantas();
+
+    // ── Chips de técnica ───────────────────────────────────────
+    document.querySelectorAll('.tecnica-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+            document.querySelectorAll('.tecnica-chip').forEach(c => c.classList.remove('active'));
+            chip.classList.add('active');
+            currentTecnica = chip.dataset.val;
+            currentPage = 0;
+            buscar();
+        });
+    });
+
+    // ── Enter en buscador ──────────────────────────────────────
+    document.getElementById('q-search')?.addEventListener('keydown', e => {
+        if (e.key === 'Enter') { currentPage = 0; buscar(); }
+    });
+    document.getElementById('btn-buscar')?.addEventListener('click', () => {
+        currentPage = 0; buscar();
+    });
+    document.getElementById('btn-limpiar')?.addEventListener('click', () => {
+        document.getElementById('q-search').value = '';
+        document.getElementById('q-planta').value = '';
+        document.getElementById('q-desde').value  = '';
+        document.getElementById('q-hasta').value  = '';
+        currentTecnica = '';
+        currentPage = 0;
+        document.querySelectorAll('.tecnica-chip').forEach(c => c.classList.remove('active'));
+        document.querySelector('.tecnica-chip[data-val=""]')?.classList.add('active');
+        buscar();
+    });
+
+    // ── Búsqueda ───────────────────────────────────────────────
+    async function buscar() {
+        const q      = document.getElementById('q-search')?.value.trim() || '';
+        const planta = document.getElementById('q-planta')?.value || '';
+        const desde  = document.getElementById('q-desde')?.value || '';
+        const hasta  = document.getElementById('q-hasta')?.value || '';
+
+        const list = document.getElementById('portal-results-list');
+        list.innerHTML = `<div class="portal-spinner"><i class="fa-solid fa-spinner fa-spin"></i> Buscando...</div>`;
+
+        const params = new URLSearchParams({
+            q, planta, desde, hasta,
+            tecnica: currentTecnica,
+            limit: PAGE_SIZE,
+            offset: currentPage * PAGE_SIZE,
+        });
+
+        try {
+            const res = await apiFetch(`/api/portal/reportes?${params}`);
+            if (!res?.ok) { toast('Error al buscar reportes.', 'error'); return; }
+            const data = await res.json();
+            totalResults = data.total;
+            renderResultados(data.reportes);
+            renderPaginacion(data.total);
+        } catch (e) {
+            list.innerHTML = `<div class="portal-empty"><div class="portal-empty-icon"><i class="fa-solid fa-triangle-exclamation"></i></div><div class="portal-empty-title">Error de conexión</div></div>`;
+        }
+    }
+
+    // ── Render resultados ──────────────────────────────────────
+    const TECNICA_META = {
+        vibraciones: { icon:'fa-wave-square',     label:'Vibraciones',  cls:'t-vib' },
+        termografia: { icon:'fa-fire',             label:'Termografía',  cls:'t-ter' },
+        ultrasonido: { icon:'fa-satellite-dish',   label:'Ultrasonido',  cls:'t-ult' },
+        generales:   { icon:'fa-file-contract',    label:'Generales',    cls:'t-gen' },
+        condicion:   { icon:'fa-chart-line',       label:'Condición',    cls:'t-con' },
+        anexo_termo: { icon:'fa-images',           label:'Anexo Termo',  cls:'t-ate' },
+        anexo_ultra: { icon:'fa-ear-listen',       label:'Anexo Ultra',  cls:'t-aul' },
+    };
+
+    function renderResultados(reportes) {
+        const list  = document.getElementById('portal-results-list');
+        const count = document.getElementById('results-count');
+        count.textContent = `${totalResults} reporte${totalResults !== 1 ? 's' : ''}`;
+
+        if (!reportes.length) {
+            list.innerHTML = `<div class="portal-empty">
+                <div class="portal-empty-icon"><i class="fa-solid fa-file-slash"></i></div>
+                <div class="portal-empty-title">Sin resultados</div>
+                <div class="portal-empty-desc">Intenta con otros términos o filtros.</div>
+            </div>`;
+            return;
+        }
+
+        list.innerHTML = reportes.map(r => {
+            const meta = TECNICA_META[r.tecnica] || { icon:'fa-file', label:r.tecnica, cls:'' };
+            const fecha = r.fecha_modificacion
+                ? new Date(r.fecha_modificacion).toLocaleDateString('es-CR', {day:'2-digit',month:'short',year:'numeric'})
+                : '—';
+            const equipo = r.asset_id ? `<span><i class="fa-solid fa-industry" style="font-size:.85em;"></i> ${r.asset_id}</span>` : '';
+            const planta = r.planta   ? `<span><i class="fa-solid fa-location-dot" style="font-size:.85em;"></i> ${r.planta}</span>` : '';
+            return `<div class="portal-reporte-row" data-id="${r.id}">
+                <div class="portal-reporte-tecnica ${meta.cls}">
+                    <i class="fa-solid ${meta.icon}"></i>
+                </div>
+                <div class="portal-reporte-info">
+                    <div class="portal-reporte-codigo">${r.codigo_reporte || '—'}</div>
+                    <div class="portal-reporte-titulo">${r.titulo || '(sin título)'}</div>
+                    <div class="portal-reporte-meta">
+                        <span>${meta.label}</span>
+                        ${equipo}${planta}
+                    </div>
+                </div>
+                <div class="portal-reporte-date">${fecha}</div>
+            </div>`;
+        }).join('');
+
+        list.querySelectorAll('.portal-reporte-row').forEach(row => {
+            row.addEventListener('click', () => {
+                list.querySelectorAll('.portal-reporte-row').forEach(r => r.classList.remove('active'));
+                row.classList.add('active');
+                abrirReporte(parseInt(row.dataset.id));
+            });
+        });
+    }
+
+    // ── Paginación ─────────────────────────────────────────────
+    function renderPaginacion(total) {
+        const pag    = document.getElementById('portal-pagination');
+        const pages  = Math.ceil(total / PAGE_SIZE);
+        if (pages <= 1) { pag.style.display = 'none'; return; }
+        pag.style.display = 'flex';
+
+        let html = `<button class="portal-pag-btn" id="pag-prev" ${currentPage===0?'disabled':''}>
+            <i class="fa-solid fa-chevron-left"></i>
+        </button>`;
+        const start = Math.max(0, currentPage - 2);
+        const end   = Math.min(pages - 1, currentPage + 2);
+        for (let i = start; i <= end; i++) {
+            html += `<button class="portal-pag-btn ${i===currentPage?'active':''}" data-page="${i}">${i+1}</button>`;
+        }
+        html += `<button class="portal-pag-btn" id="pag-next" ${currentPage>=pages-1?'disabled':''}>
+            <i class="fa-solid fa-chevron-right"></i>
+        </button>`;
+        pag.innerHTML = html;
+
+        pag.querySelector('#pag-prev')?.addEventListener('click', () => { currentPage--; buscar(); });
+        pag.querySelector('#pag-next')?.addEventListener('click', () => { currentPage++; buscar(); });
+        pag.querySelectorAll('[data-page]').forEach(btn => {
+            btn.addEventListener('click', () => { currentPage = parseInt(btn.dataset.page); buscar(); });
+        });
+    }
+
+    // ── Visor de reporte ───────────────────────────────────────
+    async function abrirReporte(id) {
+        activeReporteId = id;
+        const viewer = document.getElementById('portal-viewer');
+        const body   = document.getElementById('portal-viewer-body');
+        viewer.style.display = '';
+        body.innerHTML = `<div class="portal-spinner"><i class="fa-solid fa-spinner fa-spin"></i> Cargando reporte...</div>`;
+        viewer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+        try {
+            const res = await apiFetch(`/api/portal/reportes/${id}`);
+            if (!res?.ok) { body.innerHTML = '<p style="color:var(--danger);padding:20px;">Error al cargar el reporte.</p>'; return; }
+            const rep = await res.json();
+            renderVisor(rep);
+        } catch(e) {
+            body.innerHTML = '<p style="color:var(--danger);padding:20px;">Error de conexión.</p>';
+        }
+    }
+
+    function renderVisor(rep) {
+        const meta   = TECNICA_META[rep.tecnica] || { icon:'fa-file', label:rep.tecnica };
+        const datos  = rep.datos || {};
+        const body   = document.getElementById('portal-viewer-body');
+        const titulo = document.getElementById('viewer-titulo');
+
+        titulo.innerHTML = `<i class="fa-solid ${meta.icon}"></i> ${rep.titulo || rep.codigo_reporte} <span style="font-size:.72em;font-weight:400;color:var(--text-muted);margin-left:6px;">${meta.label}</span>`;
+
+        let html = `<div class="readonly-banner">
+            <i class="fa-solid fa-eye"></i>
+            Este reporte es de <strong>solo lectura</strong>. Para modificarlo, accede como Técnico o Admin.
+        </div>`;
+
+        // ── Información general ─────────────────────────────────
+        html += `<div class="pv-section-title"><i class="fa-solid fa-info-circle"></i> Información General</div>`;
+        html += `<div class="pv-info-grid">
+            <div class="pv-info-cell"><div class="pv-info-label">Código</div><div class="pv-info-value">${rep.codigo_reporte || '—'}</div></div>
+            <div class="pv-info-cell"><div class="pv-info-label">Técnica</div><div class="pv-info-value">${meta.label}</div></div>
+            <div class="pv-info-cell"><div class="pv-info-label">Equipo</div><div class="pv-info-value">${rep.asset_id || '—'}</div></div>
+            <div class="pv-info-cell"><div class="pv-info-label">Planta</div><div class="pv-info-value">${rep.planta || '—'}</div></div>
+            <div class="pv-info-cell"><div class="pv-info-label">Creado</div><div class="pv-info-value">${rep.fecha_creacion ? new Date(rep.fecha_creacion).toLocaleDateString('es-CR',{day:'2-digit',month:'long',year:'numeric'}) : '—'}</div></div>
+            <div class="pv-info-cell"><div class="pv-info-label">Modificado</div><div class="pv-info-value">${rep.fecha_modificacion ? new Date(rep.fecha_modificacion).toLocaleDateString('es-CR',{day:'2-digit',month:'long',year:'numeric'}) : '—'}</div></div>
+        </div>`;
+
+        // ── Campos de info del reporte (infoRows o info) ────────
+        if (datos.infoRows?.length) {
+            html += `<div class="pv-section-title"><i class="fa-solid fa-table-list"></i> Datos del Reporte</div><div class="pv-info-grid">`;
+            datos.infoRows.forEach(row => {
+                row.forEach(cell => {
+                    if (cell?.v) {
+                        html += `<div class="pv-info-cell">
+                            <div class="pv-info-label">${cell.id || ''}</div>
+                            <div class="pv-info-value">${cell.v}</div>
+                        </div>`;
+                    }
+                });
+            });
+            html += `</div>`;
+        }
+
+        // ── Tabla de resultados (vibraciones: componentes) ──────
+        if (datos.componentes?.length) {
+            html += `<div class="pv-section-title"><i class="fa-solid fa-chart-bar"></i> Resultado del Análisis</div>
+            <table class="pv-table">
+                <thead><tr>
+                    <th>Componente</th>
+                    <th>Estado / Diagnóstico</th>
+                    <th>Acciones Recomendadas</th>
+                    <th style="text-align:center;">Sev.</th>
+                </tr></thead>
+                <tbody>
+                ${datos.componentes.map(comp => `<tr>
+                    <td><strong>${comp.nombre || '—'}</strong></td>
+                    <td style="font-size:.82em;">${comp.estado || '—'}</td>
+                    <td style="font-size:.82em;">${comp.acciones || '—'}</td>
+                    <td style="text-align:center;">
+                        <span class="pv-sev-badge pv-sev-${comp.severidad||'?'}">${comp.severidad||'—'}</span>
+                    </td>
+                </tr>`).join('')}
+                </tbody>
+            </table>`;
+        }
+
+        // ── Tabla de filas genéricas (termografía, ultrasonido) ─
+        if (datos.filas?.length) {
+            const headers = datos.headers || datos.columnas || [];
+            html += `<div class="pv-section-title"><i class="fa-solid fa-table"></i> Datos de Inspección</div>
+            <div style="overflow-x:auto;">
+            <table class="pv-table"><thead><tr>
+                ${headers.map(h => `<th>${h}</th>`).join('')}
+            </tr></thead><tbody>
+            ${datos.filas.map(fila => {
+                const celdas = Array.isArray(fila) ? fila : Object.values(fila);
+                return `<tr>${celdas.map((v,i) => {
+                    // Última columna puede ser severidad
+                    if (i === celdas.length-1 && ['B','A','C'].includes(String(v).toUpperCase())) {
+                        return `<td style="text-align:center;"><span class="pv-sev-badge pv-sev-${v}">${v}</span></td>`;
+                    }
+                    return `<td>${v ?? '—'}</td>`;
+                }).join('')}</tr>`;
+            }).join('')}
+            </tbody></table></div>`;
+        }
+
+        // ── Imágenes / Espectros (componentes) ─────────────────
+        const todasImagenes = [];
+        (datos.componentes || []).forEach(comp => {
+            (comp.imagenes || []).forEach(img => todasImagenes.push({ ...img, label: comp.nombre }));
+        });
+        (datos.imagenesGenerales || datos.imagenes || []).forEach(img => todasImagenes.push(img));
+
+        if (todasImagenes.length) {
+            html += `<div class="pv-section-title"><i class="fa-solid fa-images"></i> Imágenes y Espectros (${todasImagenes.length})</div>
+            <div class="pv-images-grid">
+            ${todasImagenes.map(img => `
+                <div class="pv-img-card">
+                    <img src="${img.src}" alt="${img.caption || ''}" loading="lazy">
+                    ${img.caption ? `<div class="pv-img-caption">${img.caption}</div>` : ''}
+                </div>`).join('')}
+            </div>`;
+        }
+
+        // ── Sin datos estructurados ─────────────────────────────
+        if (!datos.infoRows?.length && !datos.componentes?.length && !datos.filas?.length) {
+            html += `<div class="portal-empty" style="padding:24px;">
+                <div class="portal-empty-icon" style="font-size:2em;"><i class="fa-solid fa-file-dashed-line"></i></div>
+                <div class="portal-empty-title">Reporte sin datos estructurados</div>
+                <div class="portal-empty-desc">Este reporte se guardó en un formato no visualizable directamente. Ábrelo desde el módulo correspondiente.</div>
+            </div>`;
+        }
+
+        body.innerHTML = html;
+    }
+
+    // ── Cerrar visor ────────────────────────────────────────────
+    document.getElementById('btn-cerrar-viewer')?.addEventListener('click', () => {
+        document.getElementById('portal-viewer').style.display = 'none';
+        document.querySelectorAll('.portal-reporte-row').forEach(r => r.classList.remove('active'));
+        activeReporteId = null;
+    });
+
+    // ── Imprimir / PDF ─────────────────────────────────────────
+    document.getElementById('btn-imprimir')?.addEventListener('click', () => {
+        window.print();
+    });
+
+    // ── Búsqueda inicial al abrir ──────────────────────────────
+    buscar();
+});
+</script>
+</body>
+</html>

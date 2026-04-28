@@ -1,0 +1,356 @@
+@media print {
+
+    @page {
+        size: legal portrait;
+        margin: 15mm 14mm 15mm 14mm;
+        @top-right {
+            content: "Página " counter(page) " de " counter(pages);
+            font-family: 'Segoe UI', Arial, sans-serif;
+            font-size: 7.5pt;
+            color: #666;
+        }
+    }
+
+    * { box-sizing: border-box !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+
+    /* ── Ocultar UI ── */
+    header, aside, footer, .breadcrumb,
+    .reporte-toolbar, .no-print,
+    .asset-suggestions, .equipo-not-found,
+    #config-modal, .modal-overlay,
+    .firma-selector-wrap,
+    .severity-picker,
+    .btn-add-espectro,
+    .espectro-delete-btn,
+    .delete-row-btn,
+    .delete-image-btn {
+        display: none !important;
+    }
+
+    /* ── Layout ── */
+    html, body { background: white !important; color: #111 !important; font-family: 'Segoe UI', Arial, sans-serif !important; font-size: 9pt !important; }
+    .page-wrapper { display: block !important; }
+    #left-sidebar { display: none !important; }
+    .content-container {
+        margin: 0 !important; padding: 0 !important;
+        border: none !important; box-shadow: none !important;
+        max-width: 100% !important; width: 100% !important;
+        background: white !important;
+    }
+
+    /* ════════════════════════════════════════════════
+       ENCABEZADO: Logo izquierda · título centro · Logo derecha
+    ════════════════════════════════════════════════ */
+    #report-header {
+        display: grid !important;
+        grid-template-columns: 150px 1fr 150px !important;
+        align-items: center !important;
+        border-bottom: 3.5px solid #2d4a7a !important;
+        padding-bottom: 10px !important;
+        margin-bottom: 16px !important;
+        gap: 10px !important;
+    }
+    #report-header::before {
+        content: '' !important;
+        display: block !important;
+        width: 145px !important; height: 100px !important;
+        background-size: contain !important;
+        background-repeat: no-repeat !important;
+        background-position: center left !important;
+    }
+    #report-header::after {
+        content: '' !important;
+        display: block !important;
+        width: 145px !important; height: 100px !important;
+        background-size: contain !important;
+        background-repeat: no-repeat !important;
+        background-position: center right !important;
+    }
+    #report-header > div { text-align: center !important; padding: 0 8px !important; }
+    .report-title {
+        font-size: 14pt !important; font-weight: 900 !important;
+        color: #2d4a7a !important; text-align: center !important;
+        margin: 0 0 6px 0 !important; display: block !important;
+    }
+    .codigo-reporte-badge {
+        display: inline-flex !important; align-items: center !important; gap: 5px !important;
+        font-size: 9pt !important; font-weight: 700 !important;
+        background: #f0f4fa !important;
+        border: 1.5px solid #2d4a7a !important;
+        color: #2d4a7a !important;
+        padding: 3px 12px !important; border-radius: 20px !important;
+    }
+
+    /* ── Secciones: encabezado de sección ── */
+    section { break-inside: avoid !important; margin-bottom: 12px !important; page-break-inside: avoid !important; }
+    section > h3 {
+        font-size: 8.5pt !important; font-weight: 800 !important;
+        text-transform: uppercase !important; letter-spacing: 0.8px !important;
+        color: white !important;
+        background: #2d4a7a !important;
+        padding: 4px 10px !important; margin: 0 0 8px 0 !important; border-radius: 3px !important;
+    }
+    hr.section-separator { border: none !important; border-top: 1px solid #d0dded !important; margin: 8px 0 !important; }
+
+    /* ── Tabla info general ── */
+    #info-table {
+        width: 100% !important; border-collapse: collapse !important;
+        font-size: 8.5pt !important; margin-bottom: 10px !important;
+        border: none !important; border-top: 2px solid #2d4a7a !important;
+    }
+    #info-table tr { border-bottom: 1px solid #ebebeb !important; }
+    #info-table tr:last-child { border-bottom: 1px solid #2d4a7a !important; }
+    #info-table td {
+        padding: 6px 12px !important;
+        border: none !important;
+        vertical-align: middle !important;
+        background: white !important;
+    }
+    #info-table td:nth-child(odd) { width: 18% !important; }
+    #info-table td:nth-child(even) { width: 30% !important; }
+    #info-table label { font-weight: 700 !important; color: #111 !important; white-space: nowrap !important; font-size: 8.5pt !important; }
+    #info-table input { border: none !important; background: transparent !important; width: 100% !important; color: #111 !important; padding: 0 !important; font-size: 8.5pt !important; font-family: inherit !important; font-weight: 400 !important; }
+
+    /* ── Info strip del equipo ── */
+    .equipo-info-strip { background: #f0f4fa !important; border: 1px solid #c5d4e8 !important; padding: 6px 10px !important; border-radius: 4px !important; margin-bottom: 8px !important; gap: 6px !important; }
+    .eif-label { font-size: 7pt !important; color: #5a7aab !important; }
+    .eif-value { font-size: 8pt !important; font-weight: 700 !important; color: #111 !important; }
+
+    /* ── Fotos BD ── */
+    .bd-fotos-grid { gap: 6px !important; margin: 6px 0 !important; break-inside: avoid !important; }
+    .bd-foto-card { border: 1px solid #d0dded !important; border-radius: 3px !important; break-inside: avoid !important; }
+    .bd-foto-zona { width: 100% !important; overflow: hidden !important; display: flex !important; align-items: center !important; justify-content: center !important; background: #f8f8f8 !important; min-height: 100px !important; }
+    .bd-foto-zona img { max-width: 100% !important; max-height: 200px !important; width: auto !important; height: auto !important; object-fit: contain !important; display: block !important; }
+    .bd-foto-footer { padding: 3px 6px !important; background: #f0f4fa !important; border-top: 1px solid #c5d4e8 !important; display: flex !important; justify-content: space-between !important; align-items: center !important; }
+    .bd-foto-label { font-size: 7pt !important; font-weight: 600 !important; color: #1a3055 !important; }
+    .bd-foto-badge { display: none !important; }
+
+    /* ════════════════════════════════════════════════
+       ESPECTROS — mismo estilo que el resto del documento
+    ════════════════════════════════════════════════ */
+    .espectro-grid { gap: 8px !important; margin: 6px 0 !important; }
+    .espectro-card {
+        border: 1px solid #d0dded !important;
+        border-radius: 4px !important;
+        break-inside: avoid !important;
+        overflow: hidden !important;
+        background: white !important;
+    }
+    .espectro-img-zone,
+    .espectro-img-zone img,
+    .espectro-card .espectro-img-zone,
+    .espectro-card .espectro-img-zone img {
+        background: white !important;
+        background-color: white !important;
+    }
+    .espectro-img-zone {
+        aspect-ratio: 4/3 !important;
+        overflow: hidden !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+    }
+    .espectro-img-zone img {
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: contain !important;
+    }
+    .espectro-footer {
+        padding: 4px 8px !important;
+        background: #f0f4fa !important;
+        border-top: 1.5px solid #2d4a7a !important;
+        display: flex !important; align-items: center !important;
+    }
+    .espectro-caption {
+        font-size: 7.5pt !important; font-weight: 600 !important;
+        color: #1a3055 !important;
+        background: transparent !important; border: none !important; flex: 1 !important;
+    }
+    .espectro-img-overlay { display: none !important; }
+
+    /* ── Normativa y puntos ── */
+        .page-content { padding: 0 !important; }
+    .page-content p { font-size: 8.5pt !important; margin: 0 0 5px 0 !important; line-height: 1.6 !important; color: #111 !important; }
+    .page-content ul { padding-left: 16px !important; margin: 5px 0 !important; }
+    .page-content li { font-size: 8pt !important; margin-bottom: 4px !important; line-height: 1.55 !important; color: #111 !important; }
+    .page-content li strong { color: #2d4a7a !important; font-weight: 800 !important; }
+    .page-content code {
+        background: #f0f4fa !important;
+        color: #2d4a7a !important;
+        padding: 1px 5px !important; border-radius: 3px !important; font-size: 7.5pt !important; font-weight: 700 !important;
+    }
+
+    /* ── Header monitoreo: cancelar pseudo-logos de termografía, usar divs reales ── */
+    /* Forzar ::before y ::after a colapsar completamente */
+    #report-header::before {
+        content: none !important;
+        display: none !important;
+        width: 0 !important;
+        height: 0 !important;
+        position: absolute !important;
+        visibility: hidden !important;
+    }
+    #report-header::after {
+        content: none !important;
+        display: none !important;
+        width: 0 !important;
+        height: 0 !important;
+        position: absolute !important;
+        visibility: hidden !important;
+    }
+    /* Re-definir el grid para que solo use los 3 hijos reales del HTML */
+    #report-header {
+        display: grid !important;
+        grid-template-columns: 150px 1fr 150px !important;
+        grid-template-areas: "left center right" !important;
+        align-items: center !important;
+        position: relative !important;
+    }
+    #logo-left-container {
+        grid-area: left !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 110px !important;
+        height: 80px !important;
+    }
+    #report-header .report-title {
+        grid-area: center !important;
+    }
+    #logo-right-container {
+        grid-area: right !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        width: 110px !important;
+        height: 80px !important;
+    }
+    #logo-left-container .static-logo,
+    #logo-right-container .static-logo {
+        max-width: 105px !important;
+        max-height: 78px !important;
+        object-fit: contain !important;
+        display: block !important;
+    }
+
+    /* ── Tabla de equipos monitoreo ── */
+    #monitoreo-table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+        font-size: 8pt !important;
+        margin-bottom: 8px !important;
+    }
+    #monitoreo-table thead th {
+        background: #2d4a7a !important;
+        color: white !important;
+        padding: 5px 8px !important;
+        font-size: 7.5pt !important;
+        text-align: left !important;
+        font-weight: 700 !important;
+        text-transform: uppercase !important;
+        letter-spacing: 0.3px !important;
+        border-right: 1px solid rgba(255,255,255,.2) !important;
+    }
+    #monitoreo-table thead th:nth-child(5),
+    #monitoreo-table thead th:nth-child(6),
+    #monitoreo-table thead th:nth-child(7) {
+        text-align: center !important;
+        width: 60px !important;
+    }
+    #monitoreo-table tbody tr { border-bottom: 1px solid #d0dded !important; }
+    #monitoreo-table tbody tr:last-child { border-bottom: 2px solid #2d4a7a !important; }
+    #monitoreo-table tbody td {
+        padding: 5px 8px !important;
+        font-size: 8pt !important;
+        color: #111 !important;
+        vertical-align: middle !important;
+    }
+    .estado-cell { text-align: center !important; }
+
+    /* Badges de estado en impresión */
+    .sev-badge-table {
+        display: inline-block !important;
+        padding: 2px 7px !important;
+        border-radius: 10px !important;
+        font-size: 7pt !important;
+        font-weight: 700 !important;
+        border: 1px solid transparent !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+    .sev-b { background: #dcfce7 !important; color: #16a34a !important; border-color: #16a34a !important; }
+    .sev-a { background: #FFFF00 !important; color: #6b5a00 !important; border-color: #ccaa00 !important; }
+    .sev-c { background: #fee2e2 !important; color: #dc2626 !important; border-color: #dc2626 !important; }
+    .sev-empty { background: #f1f5f9 !important; color: #64748b !important; border-color: #cbd5e1 !important; }
+
+    /* Input de comentarios: solo texto */
+    .notas-input {
+        border: none !important;
+        background: transparent !important;
+        font-size: 8pt !important;
+        color: #111 !important;
+        padding: 0 !important;
+        width: 100% !important;
+        font-family: inherit !important;
+    }
+
+    /* Ocultar controles de pantalla */
+    #mon-controles, #mon-espera { display: none !important; }
+
+    /* ════════════════════════════════════════════════
+       FIRMAS — igual que el resto de reportes
+    ════════════════════════════════════════════════ */
+    #firmas { break-inside: avoid !important; page-break-inside: avoid !important; margin-top: 24px !important; }
+    #firmas > h3 { background: #2d4a7a !important; }
+    .firmas-container {
+        display: flex !important;
+        justify-content: center !important;
+        gap: 80px !important;
+        padding: 20px 40px 10px !important;
+    }
+    .firma-box {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        min-width: 200px !important;
+        max-width: 260px !important;
+        text-align: center !important;
+    }
+    .nombre-analista {
+        order: 1 !important;
+        font-size: 9pt !important;
+        font-weight: 800 !important;
+        color: #111 !important;
+        margin: 0 0 2px 0 !important;
+        text-transform: uppercase !important;
+        letter-spacing: 0.5px !important;
+    }
+    .cargo-analista {
+        order: 2 !important;
+        border: none !important;
+        background: transparent !important;
+        text-align: center !important;
+        font-size: 8pt !important;
+        color: #555 !important;
+        width: 100% !important;
+        font-family: inherit !important;
+        padding: 0 0 10px 0 !important;
+        display: block !important;
+    }
+    .firma-img-slot {
+        order: 3 !important;
+        width: 190px !important;
+        height: 72px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        margin: 0 !important;
+    }
+    .firma-img-preview {
+        max-height: 70px !important;
+        max-width: 185px !important;
+        object-fit: contain !important;
+        display: block !important;
+    }
+    .linea-firma { display: none !important; }
+}
